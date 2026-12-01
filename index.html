@@ -550,7 +550,7 @@
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
 
-  // Idioma: ?lang=en en la URL > preferencia guardada > idioma del navegador
+  // Idioma: ?lang=en en la URL > preferencia guardada > español por defecto
   const titles = {
     es: 'Josue Valverde | Desarrollador Full Stack & IA',
     en: 'Josue Valverde | Full Stack & AI Developer'
@@ -564,8 +564,8 @@
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   const fromUrl = new URLSearchParams(location.search).get('lang');
-  const browser = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
-  setLang(['es', 'en'].includes(fromUrl) ? fromUrl : (saved || browser));
+  const pick = ['es', 'en'].includes(fromUrl) ? fromUrl : saved;
+  setLang(pick === 'en' ? 'en' : 'es');
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
 
   const io = new IntersectionObserver(entries => {
