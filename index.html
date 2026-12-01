@@ -144,7 +144,7 @@
     .bar small { margin-left: 10px; color: var(--muted); font-size: .75rem; }
     .gallery { min-width: 0; }
     .project:nth-child(even) .gallery { order: 2; }
-    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .thumbs button {
       padding: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden;
       background: var(--card); cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s;
@@ -420,10 +420,9 @@
               <img src="img/gestion-inicio.jpg" alt="Panel de gestión: pantalla de inicio" loading="lazy">
             </a>
             <div class="thumbs">
-              <button type="button" class="on" data-src="img/gestion-inicio.jpg"><img src="img/gestion-inicio.jpg" alt="Inicio" loading="lazy"></button>
-              <button type="button" data-src="img/gestion-ordenes.jpg"><img src="img/gestion-ordenes.jpg" alt="Órdenes de trabajo" loading="lazy"></button>
-              <button type="button" data-src="img/gestion-stock.jpg"><img src="img/gestion-stock.jpg" alt="Stock" loading="lazy"></button>
-              <button type="button" data-src="img/gestion.jpg"><img src="img/gestion.jpg" alt="Acceso" loading="lazy"></button>
+              <button type="button" class="on" data-src="img/gestion-inicio.jpg"><img src="img/gestion-inicio.jpg" alt="Inicio"></button>
+              <button type="button" data-src="img/gestion-ordenes.jpg"><img src="img/gestion-ordenes.jpg" alt="Órdenes de trabajo"></button>
+              <button type="button" data-src="img/gestion-stock.jpg"><img src="img/gestion-stock.jpg" alt="Stock"></button>
             </div>
             <small class="note" data-l="es">Capturas reales del sistema. Los datos de clientes se reemplazaron por datos ficticios.</small>
             <small class="note" data-l="en">Real screenshots. Customer data has been replaced with fictitious data.</small>
