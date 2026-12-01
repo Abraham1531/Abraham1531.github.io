@@ -142,6 +142,17 @@
     .bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
     .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
     .bar small { margin-left: 10px; color: var(--muted); font-size: .75rem; }
+    .gallery { min-width: 0; }
+    .project:nth-child(even) .gallery { order: 2; }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .thumbs button {
+      padding: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden;
+      background: var(--card); cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s;
+    }
+    .thumbs button:hover { opacity: 1; }
+    .thumbs button.on { border-color: var(--accent); opacity: 1; }
+    .thumbs img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; width: 100%; }
+    .note { display: block; color: var(--muted); font-size: .78rem; margin-top: 10px; }
     .project h3 { font-size: 1.7rem; margin: 8px 0 14px; }
     .type { color: var(--accent); font-size: .85rem; font-weight: 600; }
     .project p { color: var(--muted); margin-bottom: 16px; }
@@ -213,7 +224,7 @@
       .links { display: none; }
       .about { grid-template-columns: 1fr; gap: 28px; }
       .project { grid-template-columns: 1fr; gap: 28px; margin-bottom: 72px; }
-      .project:nth-child(even) .shot { order: 0; }
+      .project:nth-child(even) .shot, .project:nth-child(even) .gallery { order: 0; }
       .hero { padding: 64px 0 56px; }
       section { padding: 64px 0; }
     }
@@ -403,29 +414,41 @@
         </article>
 
         <article class="project reveal">
-          <a class="shot" href="https://gestion.tullitech.it" target="_blank" rel="noopener">
-            <div class="bar"><i></i><i></i><i></i><small>gestion.tullitech.it</small></div>
-            <img src="img/gestion.jpg" alt="Panel de gestión para talleres" loading="lazy">
-          </a>
+          <div class="gallery">
+            <a class="shot" href="img/gestion-inicio.jpg" target="_blank" rel="noopener" id="g-main">
+              <div class="bar"><i></i><i></i><i></i><small>gestion.tullitech.it</small></div>
+              <img src="img/gestion-inicio.jpg" alt="Panel de gestión: pantalla de inicio" loading="lazy">
+            </a>
+            <div class="thumbs">
+              <button type="button" class="on" data-src="img/gestion-inicio.jpg"><img src="img/gestion-inicio.jpg" alt="Inicio" loading="lazy"></button>
+              <button type="button" data-src="img/gestion-ordenes.jpg"><img src="img/gestion-ordenes.jpg" alt="Órdenes de trabajo" loading="lazy"></button>
+              <button type="button" data-src="img/gestion-stock.jpg"><img src="img/gestion-stock.jpg" alt="Stock" loading="lazy"></button>
+              <button type="button" data-src="img/gestion.jpg"><img src="img/gestion.jpg" alt="Acceso" loading="lazy"></button>
+            </div>
+            <small class="note" data-l="es">Capturas reales del sistema. Los datos de clientes se reemplazaron por datos ficticios.</small>
+            <small class="note" data-l="en">Real screenshots. Customer data has been replaced with fictitious data.</small>
+          </div>
           <div>
-            <span class="type"><span data-l="es">SaaS multiempresa</span><span data-l="en">Multi-tenant SaaS</span></span>
+            <span class="type"><span data-l="es">SaaS multiempresa · En uso en Roma</span><span data-l="en">Multi-tenant SaaS · In use in Rome</span></span>
             <h3 data-l="es">Panel de gestión para talleres</h3>
             <h3 data-l="en">Management platform for repair shops</h3>
-            <p data-l="es"><strong>El problema:</strong> los talleres llevan reparaciones, clientes y cobros en papel o en hojas de cálculo. <strong>La solución:</strong> un sistema en la nube donde cada taller crea su cuenta y gestiona su operación.</p>
-            <p data-l="en"><strong>The problem:</strong> repair shops track jobs, customers and payments on paper or spreadsheets. <strong>The solution:</strong> a cloud system where each shop signs up and runs its operation.</p>
+            <p data-l="es"><strong>El problema:</strong> los talleres llevan reparaciones, stock, clientes y cobros en papel o en hojas de cálculo. <strong>La solución:</strong> un sistema en la nube que organiza todo el taller en un solo lugar, y que cualquier taller puede contratar.</p>
+            <p data-l="en"><strong>The problem:</strong> repair shops track jobs, stock, customers and payments on paper or spreadsheets. <strong>The solution:</strong> a cloud system that runs the whole shop in one place, available to any shop by subscription.</p>
             <ul data-l="es">
-              <li>Acceso multiempresa: cada taller con su propia cuenta</li>
-              <li>Registro autónomo con 15 días de prueba, sin tarjeta</li>
-              <li>Usuarios con contraseña y recuperación de acceso</li>
-              <li>Funciona desde computadora, tablet o celular</li>
+              <li>Órdenes de trabajo por estados, con garantía y aviso al cliente por WhatsApp</li>
+              <li>Stock con IMEI/serie, alertas de reposición, etiquetas y lector de código de barras</li>
+              <li>Ventas, caja del día, gastos, facturas e informes exportables a Excel</li>
+              <li>Clientes, proveedores, segunda mano y tienda online integrada</li>
+              <li>Multiempresa y multiidioma, con suscripción y 15 días de prueba</li>
             </ul>
             <ul data-l="en">
-              <li>Multi-tenant: every shop gets its own account</li>
-              <li>Self sign-up with a 15-day free trial, no card needed</li>
-              <li>User accounts with password recovery</li>
-              <li>Works on desktop, tablet and phone</li>
+              <li>Work orders by status, with warranty tracking and WhatsApp customer alerts</li>
+              <li>Stock with IMEI/serial, restock alerts, labels and barcode scanner support</li>
+              <li>Sales, daily cash register, expenses, invoices and Excel-exportable reports</li>
+              <li>Customers, suppliers, second-hand devices and a built-in online store</li>
+              <li>Multi-tenant and multilingual, with subscriptions and a 15-day trial</li>
             </ul>
-            <div class="chips"><span>SaaS</span><span>Multi-tenant</span><span>Auth</span><span>Dashboard</span></div>
+            <div class="chips"><span>SaaS</span><span>Multi-tenant</span><span>Dashboard</span><span data-l="es">Inventario</span><span data-l="en">Inventory</span><span data-l="es">Facturación</span><span data-l="en">Invoicing</span></div>
             <a class="btn btn-ghost btn-sm" href="https://gestion.tullitech.it" target="_blank" rel="noopener"><span data-l="es">Ver sistema →</span><span data-l="en">View system →</span></a>
           </div>
         </article>
@@ -567,6 +590,14 @@
   const pick = ['es', 'en'].includes(fromUrl) ? fromUrl : saved;
   setLang(pick === 'en' ? 'en' : 'es');
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+
+  // Galería del panel de gestión
+  document.querySelectorAll('.thumbs button').forEach(b => b.addEventListener('click', () => {
+    const main = document.getElementById('g-main');
+    main.href = b.dataset.src;
+    main.querySelector('img').src = b.dataset.src;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  }));
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
