@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Josue Valverde | Desarrollador Full Stack & IA</title>
+  <meta name="description" content="Josue Abraham Valverde Solis, Ingeniero de Sistemas y desarrollador freelance: sitios web, sistemas SaaS, apps Android, agentes de IA y automatización por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1623;
+      --bg-2: #151e2e;
+      --card: #1a2436;
+      --line: #26324a;
+      --text: #e8edf5;
+      --muted: #9aa7bd;
+      --accent: #22b8a0;
+      --accent-2: #5ee0c8;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Idioma: se muestra solo el texto del idioma activo */
+    html[lang="es"] [data-l="en"], html[lang="en"] [data-l="es"] { display: none !important; }
+
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 22, 35, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .links { display: flex; gap: 24px; font-size: .93rem; color: var(--muted); }
+    .links a:hover { color: var(--text); }
+    .right { display: flex; align-items: center; gap: 10px; }
+    .lang {
+      display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    }
+    .lang button {
+      background: none; border: 0; color: var(--muted); cursor: pointer;
+      font: 600 .8rem 'Inter', sans-serif; padding: 7px 12px;
+    }
+    .lang button.on { background: var(--accent); color: #06231e; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px;
+      font-weight: 600; font-size: .95rem;
+      transition: transform .15s, background .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #06231e; }
+    .btn-primary:hover { background: var(--accent-2); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-sm { padding: 8px 16px; font-size: .88rem; }
+
+    /* Hero */
+    .hero { padding: 96px 0 80px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; inset: -200px -200px auto auto;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,184,160,.18), transparent 65%);
+      pointer-events: none;
+    }
+    .tag {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(34,184,160,.4); color: var(--accent-2);
+      font-size: .85rem; margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); max-width: 860px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 22px 0 34px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 56px; }
+    .stats strong { display: block; font-family: 'Space Grotesk'; font-size: 2rem; color: var(--accent); }
+    .stats span { color: var(--muted); font-size: .9rem; }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+    .head { margin-bottom: 48px; max-width: 660px; }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+    .head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 10px 0 12px; }
+    .head p { color: var(--muted); }
+
+    /* Cards */
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(34,184,160,.5); transform: translateY(-4px); }
+    .icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: grid; place-items: center; margin-bottom: 18px;
+      background: rgba(34,184,160,.12); color: var(--accent);
+    }
+    .icon svg { width: 24px; height: 24px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+    .about p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .about p strong { color: var(--text); font-weight: 600; }
+    .facts { display: grid; gap: 14px; }
+    .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+    .fact small { color: var(--muted); display: block; font-size: .8rem; }
+    .fact b { font-weight: 600; }
+
+    /* Projects */
+    .project {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+      margin-bottom: 96px;
+    }
+    .project:last-child { margin-bottom: 0; }
+    .project:nth-child(even) .shot { order: 2; }
+    .shot {
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+      background: var(--card);
+    }
+    .bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+    .bar small { margin-left: 10px; color: var(--muted); font-size: .75rem; }
+    .project h3 { font-size: 1.7rem; margin: 8px 0 14px; }
+    .type { color: var(--accent); font-size: .85rem; font-weight: 600; }
+    .project p { color: var(--muted); margin-bottom: 16px; }
+    .project ul { list-style: none; margin-bottom: 24px; }
+    .project li { padding-left: 26px; position: relative; margin-bottom: 8px; font-size: .95rem; }
+    .project li::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .chips span {
+      padding: 4px 12px; border-radius: 999px; font-size: .8rem;
+      background: var(--bg-2); border: 1px solid var(--line); color: var(--muted);
+    }
+
+    /* Skills */
+    .skills .card h3 { font-size: 1.05rem; margin-bottom: 14px; }
+    .skills .chips { margin-bottom: 0; }
+    .skills .chips span { background: var(--bg); color: var(--text); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--line); max-width: 820px; }
+    .job { position: relative; margin-bottom: 36px; }
+    .job:last-child { margin-bottom: 0; }
+    .job::before {
+      content: ''; position: absolute; left: -36px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent);
+    }
+    .job .when { color: var(--accent); font-size: .85rem; font-weight: 600; }
+    .job h3 { font-size: 1.2rem; margin: 4px 0 2px; }
+    .job .role { color: var(--text); font-size: .95rem; margin-bottom: 8px; }
+    .job p { color: var(--muted); font-size: .95rem; }
+
+    /* Process */
+    .steps { counter-reset: s; }
+    .steps .card::before {
+      counter-increment: s; content: '0' counter(s);
+      font-family: 'Space Grotesk'; font-size: 2.2rem; font-weight: 700;
+      color: rgba(34,184,160,.35); display: block; margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center; background: linear-gradient(135deg, #133a36, #1a2436);
+      border: 1px solid rgba(34,184,160,.3); border-radius: 24px; padding: 64px 28px;
+    }
+    .contact h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
+    .contact p { color: var(--muted); max-width: 540px; margin: 0 auto 32px; }
+    .contact .cta { justify-content: center; }
+    .socials { display: flex; justify-content: center; gap: 22px; margin-top: 32px; color: var(--muted); font-size: .92rem; flex-wrap: wrap; }
+    .socials a:hover { color: var(--accent); }
+
+    footer { padding: 32px 0; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 20;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366; display: grid; place-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .links { display: none; }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+      .project { grid-template-columns: 1fr; gap: 28px; margin-bottom: 72px; }
+      .project:nth-child(even) .shot { order: 0; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 420px) {
+      .right .btn { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Josue<span>Valverde</span></a>
+    <div class="links">
+      <a href="#sobre-mi"><span data-l="es">Sobre mí</span><span data-l="en">About</span></a>
+      <a href="#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
+      <a href="#proyectos"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
+      <a href="#experiencia"><span data-l="es">Experiencia</span><span data-l="en">Experience</span></a>
+      <a href="#contacto"><span data-l="es">Contacto</span><span data-l="en">Contact</span></a>
+    </div>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set="es">ES</button>
+        <button type="button" data-set="en">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#contacto"><span data-l="es">Cotizar</span><span data-l="en">Get a quote</span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">
+        <span data-l="es">Ingeniero de Sistemas · Desarrollador freelance</span>
+        <span data-l="en">Systems Engineer · Freelance developer</span>
+      </span>
+      <h1 data-l="es">Hola, soy Josue Valverde. Creo <em>software que trabaja</em> para tu negocio.</h1>
+      <h1 data-l="en">Hi, I'm Josue Valverde. I build <em>software that works</em> for your business.</h1>
+      <p data-l="es">Desarrollo sitios web, sistemas de gestión en la nube, apps Android, agentes de IA y automatizaciones por WhatsApp y Telegram. Proyectos reales, en producción y usados por clientes todos los días.</p>
+      <p data-l="en">I build websites, cloud management systems, Android apps, AI agents and WhatsApp &amp; Telegram automations. Real projects, live in production and used by customers every day.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#proyectos"><span data-l="es">Ver proyectos</span><span data-l="en">See projects</span></a>
+        <a class="btn btn-ghost" href="#contacto"><span data-l="es">Hablemos de tu idea</span><span data-l="en">Let's talk about your idea</span></a>
+      </div>
+      <div class="stats">
+        <div><strong>+8</strong><span data-l="es">años en tecnología</span><span data-l="en">years in tech</span></div>
+        <div><strong>3</strong><span data-l="es">sistemas propios en producción</span><span data-l="en">own systems in production</span></div>
+        <div><strong>ES · IT · EN</strong><span data-l="es">sitios multiidioma</span><span data-l="en">multilingual sites</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="alt">
+    <div class="wrap about">
+      <div class="reveal">
+        <span class="eyebrow"><span data-l="es">Sobre mí</span><span data-l="en">About me</span></span>
+        <div class="head" style="margin-bottom:24px">
+          <h2 data-l="es">Ingeniero que entiende tu negocio</h2>
+          <h2 data-l="en">An engineer who understands your business</h2>
+        </div>
+        <p data-l="es">Soy <strong>Ingeniero de Sistemas e Informática</strong> con experiencia en desarrollo web, programación Android y ciberseguridad. Me especializo en <strong>APIs, automatización de procesos e inteligencia artificial</strong>.</p>
+        <p data-l="en">I'm a <strong>Systems &amp; Computer Engineer</strong> with experience in web development, Android programming and cybersecurity. I specialize in <strong>APIs, process automation and artificial intelligence</strong>.</p>
+        <p data-l="es">Empecé en soporte técnico, redes y hardware, y hoy construyo productos completos: del backend al panel que usa tu equipo. Eso me permite entender tanto el código como el día a día de un negocio.</p>
+        <p data-l="en">I started in tech support, networking and hardware, and today I build complete products: from the backend to the dashboard your team uses. That lets me understand both the code and the day-to-day of a business.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><small data-l="es">Formación</small><small data-l="en">Education</small><b data-l="es">Ing. Sistemas e Informática · Universidad Nacional del Santa (2015–2019)</b><b data-l="en">Systems &amp; Computer Engineering · Universidad Nacional del Santa (2015–2019)</b></div>
+        <div class="fact"><small data-l="es">Actualmente</small><small data-l="en">Currently</small><b data-l="es">Desarrollador Backend &amp; Frontend en Sinapp Valley Techs</b><b data-l="en">Backend &amp; Frontend Developer at Sinapp Valley Techs</b></div>
+        <div class="fact"><small data-l="es">Especialidad</small><small data-l="en">Focus</small><b data-l="es">Agentes de IA, SaaS, APIs y automatización</b><b data-l="en">AI agents, SaaS, APIs and automation</b></div>
+        <div class="fact"><small data-l="es">Modalidad</small><small data-l="en">Work mode</small><b data-l="es">Remoto, para clientes de cualquier país</b><b data-l="en">Remote, for clients anywhere</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow"><span data-l="es">Servicios</span><span data-l="en">Services</span></span>
+        <h2 data-l="es">Lo que puedo hacer por ti</h2>
+        <h2 data-l="en">What I can do for you</h2>
+        <p data-l="es">Del sitio web para conseguir clientes al sistema interno que organiza tu operación.</p>
+        <p data-l="en">From the website that brings you customers to the internal system that runs your operation.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+          <h3 data-l="es">Sitios web para negocios</h3><h3 data-l="en">Business websites</h3>
+          <p data-l="es">Páginas rápidas, adaptadas a celular y multiidioma, con WhatsApp y formularios para recibir clientes.</p>
+          <p data-l="en">Fast, mobile-friendly, multilingual sites with WhatsApp and forms to bring in customers.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3 data-l="es">Sistemas de gestión y dashboards</h3><h3 data-l="en">Management systems &amp; dashboards</h3>
+          <p data-l="es">Paneles con usuarios, inventario, órdenes de trabajo, facturación y métricas en tiempo real.</p>
+          <p data-l="en">Dashboards with users, inventory, work orders, invoicing and real-time metrics.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.8A8 8 0 1 1 21 12Z"/></svg></div>
+          <h3 data-l="es">Agentes de IA y bots</h3><h3 data-l="en">AI agents &amp; bots</h3>
+          <p data-l="es">Asistentes con IA en WhatsApp y Telegram que atienden clientes, agendan citas y automatizan tareas.</p>
+          <p data-l="en">AI assistants on WhatsApp and Telegram that serve customers, book appointments and automate tasks.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3 data-l="es">Apps Android</h3><h3 data-l="en">Android apps</h3>
+          <p data-l="es">Aplicaciones en Kotlin y Java conectadas a tu sistema web y tus APIs.</p>
+          <p data-l="en">Kotlin and Java apps connected to your web system and APIs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="alt">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></span>
+        <h2 data-l="es">Trabajo real, en producción</h2>
+        <h2 data-l="en">Real work, live in production</h2>
+        <p data-l="es">Cada uno resuelve un problema concreto. Puedes visitarlos en vivo.</p>
+        <p data-l="en">Each one solves a concrete problem. You can visit them live.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project reveal">
+          <a class="shot" href="https://sinappvalleytechs.com" target="_blank" rel="noopener">
+            <div class="bar"><i></i><i></i><i></i><small>sinappvalleytechs.com</small></div>
+            <img src="img/sinapp.jpg" alt="Sinapp Valley Techs – Ari" loading="lazy">
+          </a>
+          <div>
+            <span class="type"><span data-l="es">Producto propio · SaaS + IA</span><span data-l="en">Own product · SaaS + AI</span></span>
+            <h3 data-l="es">Ari: asistente de finanzas por chat</h3>
+            <h3 data-l="en">Ari: a finance assistant in your chat</h3>
+            <p data-l="es"><strong>El problema:</strong> la gente no usa apps de finanzas porque es una app más que abrir. <strong>La solución:</strong> un asistente que vive en WhatsApp y Telegram, donde ya pasan el día.</p>
+            <p data-l="en"><strong>The problem:</strong> people don't use finance apps because it's one more app to open. <strong>The solution:</strong> an assistant that lives in WhatsApp and Telegram, where they already spend their day.</p>
+            <ul data-l="es">
+              <li>Control de gastos con carteras personales y compartidas</li>
+              <li>Recordatorios únicos y recurrentes, listas de pendientes</li>
+              <li>Reportes en PDF/CSV y panel web personal sincronizado</li>
+              <li>Planes mensuales con 30 días de prueba gratis</li>
+            </ul>
+            <ul data-l="en">
+              <li>Expense tracking with personal and shared wallets</li>
+              <li>One-time and recurring reminders, to-do lists</li>
+              <li>PDF/CSV reports and a synced personal web panel</li>
+              <li>Monthly plans with a 30-day free trial</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>Node.js</span><span>LLMs</span><span>WhatsApp</span><span>Telegram</span></div>
+            <a class="btn btn-ghost btn-sm" href="https://sinappvalleytechs.com" target="_blank" rel="noopener"><span data-l="es">Ver sitio en vivo →</span><span data-l="en">View live site →</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <a class="shot" href="https://tullitech.it" target="_blank" rel="noopener">
+            <div class="bar"><i></i><i></i><i></i><small>tullitech.it</small></div>
+            <img src="img/tullitech.jpg" alt="TulliTech – Roma" loading="lazy">
+          </a>
+          <div>
+            <span class="type"><span data-l="es">Sitio web para cliente · Italia</span><span data-l="en">Client website · Italy</span></span>
+            <h3 data-l="es">TulliTech: taller de reparación en Roma</h3>
+            <h3 data-l="en">TulliTech: repair shop in Rome</h3>
+            <p data-l="es"><strong>El problema:</strong> un taller de reparación de celulares y PC necesitaba que los clientes del barrio lo encontraran y le escribieran. <strong>La solución:</strong> un sitio claro y rápido, pensado para convertir visitas en presupuestos.</p>
+            <p data-l="en"><strong>The problem:</strong> a phone and PC repair shop needed local customers to find it and get in touch. <strong>The solution:</strong> a clear, fast site built to turn visits into quote requests.</p>
+            <ul data-l="es">
+              <li>Catálogo de servicios: smartphones, tablets, PC y software</li>
+              <li>Multiidioma: italiano, español e inglés</li>
+              <li>Solicitud de presupuesto directa por WhatsApp</li>
+              <li>Modo claro/oscuro y diseño adaptado a celular</li>
+            </ul>
+            <ul data-l="en">
+              <li>Service catalog: smartphones, tablets, PCs and software</li>
+              <li>Multilingual: Italian, Spanish and English</li>
+              <li>Quote requests straight to WhatsApp</li>
+              <li>Light/dark mode and mobile-first design</li>
+            </ul>
+            <div class="chips"><span>Responsive</span><span>i18n</span><span>SEO</span><span>WhatsApp</span></div>
+            <a class="btn btn-ghost btn-sm" href="https://tullitech.it" target="_blank" rel="noopener"><span data-l="es">Ver sitio en vivo →</span><span data-l="en">View live site →</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <a class="shot" href="https://gestion.tullitech.it" target="_blank" rel="noopener">
+            <div class="bar"><i></i><i></i><i></i><small>gestion.tullitech.it</small></div>
+            <img src="img/gestion.jpg" alt="Panel de gestión para talleres" loading="lazy">
+          </a>
+          <div>
+            <span class="type"><span data-l="es">SaaS multiempresa</span><span data-l="en">Multi-tenant SaaS</span></span>
+            <h3 data-l="es">Panel de gestión para talleres</h3>
+            <h3 data-l="en">Management platform for repair shops</h3>
+            <p data-l="es"><strong>El problema:</strong> los talleres llevan reparaciones, clientes y cobros en papel o en hojas de cálculo. <strong>La solución:</strong> un sistema en la nube donde cada taller crea su cuenta y gestiona su operación.</p>
+            <p data-l="en"><strong>The problem:</strong> repair shops track jobs, customers and payments on paper or spreadsheets. <strong>The solution:</strong> a cloud system where each shop signs up and runs its operation.</p>
+            <ul data-l="es">
+              <li>Acceso multiempresa: cada taller con su propia cuenta</li>
+              <li>Registro autónomo con 15 días de prueba, sin tarjeta</li>
+              <li>Usuarios con contraseña y recuperación de acceso</li>
+              <li>Funciona desde computadora, tablet o celular</li>
+            </ul>
+            <ul data-l="en">
+              <li>Multi-tenant: every shop gets its own account</li>
+              <li>Self sign-up with a 15-day free trial, no card needed</li>
+              <li>User accounts with password recovery</li>
+              <li>Works on desktop, tablet and phone</li>
+            </ul>
+            <div class="chips"><span>SaaS</span><span>Multi-tenant</span><span>Auth</span><span>Dashboard</span></div>
+            <a class="btn btn-ghost btn-sm" href="https://gestion.tullitech.it" target="_blank" rel="noopener"><span data-l="es">Ver sistema →</span><span data-l="en">View system →</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGÍAS -->
+  <section id="tecnologias">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow"><span data-l="es">Tecnologías</span><span data-l="en">Tech stack</span></span>
+        <h2 data-l="es">Herramientas con las que trabajo</h2>
+        <h2 data-l="en">Tools I work with</h2>
+      </div>
+      <div class="grid skills">
+        <div class="card reveal"><h3>Backend</h3><div class="chips"><span>Python</span><span>Node.js</span><span>PHP</span><span>Laravel</span><span>REST</span><span>GraphQL</span></div></div>
+        <div class="card reveal"><h3>Frontend</h3><div class="chips"><span>React</span><span>Angular</span><span>Vue.js</span><span>JavaScript</span><span>HTML/CSS</span></div></div>
+        <div class="card reveal"><h3 data-l="es">IA y datos</h3><h3 data-l="en">AI &amp; data</h3><div class="chips"><span>LLMs</span><span>OpenAI</span><span>TensorFlow</span><span data-l="es">Agentes de IA</span><span data-l="en">AI agents</span></div></div>
+        <div class="card reveal"><h3>Mobile</h3><div class="chips"><span>Kotlin</span><span>Java</span><span>Android</span></div></div>
+        <div class="card reveal"><h3 data-l="es">Bases de datos</h3><h3 data-l="en">Databases</h3><div class="chips"><span>MySQL</span><span>PostgreSQL</span><span>SQL Server</span><span>Firebase</span></div></div>
+        <div class="card reveal"><h3>DevOps</h3><div class="chips"><span>Docker</span><span>Git/GitHub</span><span>Linux</span><span data-l="es">Ciberseguridad</span><span data-l="en">Cybersecurity</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia" class="alt">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow"><span data-l="es">Experiencia</span><span data-l="en">Experience</span></span>
+        <h2 data-l="es">Trayectoria</h2>
+        <h2 data-l="en">Career</h2>
+      </div>
+      <div class="timeline">
+        <div class="job reveal">
+          <span class="when">2026</span>
+          <h3>Sinapp Valley Techs</h3>
+          <div class="role" data-l="es">Desarrollador Backend &amp; Frontend</div><div class="role" data-l="en">Backend &amp; Frontend Developer</div>
+          <p data-l="es">Agentes de IA para automatizar flujos de trabajo, dashboards analíticos en tiempo real, backends en Python, APIs en Node.js e integración de LLMs con aplicaciones web.</p>
+          <p data-l="en">AI agents for workflow automation, real-time analytics dashboards, Python backends, Node.js APIs and LLM integration into web apps.</p>
+        </div>
+        <div class="job reveal">
+          <span class="when">2024 – 2025</span>
+          <h3>SIARP</h3>
+          <div class="role" data-l="es">Desarrollador Backend &amp; Frontend</div><div class="role" data-l="en">Backend &amp; Frontend Developer</div>
+          <p data-l="es">Aplicaciones web con PHP/Laravel, React y Angular 18; APIs RESTful; bases de datos MySQL; apps Android en Kotlin y Java integradas con sistemas web.</p>
+          <p data-l="en">Web apps with PHP/Laravel, React and Angular 18; RESTful APIs; MySQL databases; Kotlin and Java Android apps integrated with web systems.</p>
+        </div>
+        <div class="job reveal">
+          <span class="when">2022 – 2023</span>
+          <h3>Litenet</h3>
+          <div class="role" data-l="es">Asistente Informático</div><div class="role" data-l="en">IT Assistant</div>
+          <p data-l="es">Desarrollo con PHP y Laravel, optimización de facturación electrónica y administración de servidores locales y en la nube.</p>
+          <p data-l="en">PHP and Laravel development, e-invoicing process optimization and on-premise and cloud server administration.</p>
+        </div>
+        <div class="job reveal">
+          <span class="when">2017 – 2019</span>
+          <h3>Empetec S.A.C · Universidad Nacional del Santa · Municipalidad de Cochabamba</h3>
+          <div class="role" data-l="es">Soporte técnico y asistente de informática</div><div class="role" data-l="en">Tech support &amp; IT assistant</div>
+          <p data-l="es">Redes, servidores Windows/Linux y videovigilancia; automatizaciones en Python y dashboards en Angular para monitoreo de sistemas.</p>
+          <p data-l="en">Networking, Windows/Linux servers and CCTV; Python automations and Angular dashboards for system monitoring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow"><span data-l="es">Cómo trabajo</span><span data-l="en">How I work</span></span>
+        <h2 data-l="es">Un proceso simple y claro</h2>
+        <h2 data-l="en">A simple, clear process</h2>
+        <p data-l="es">Sabes en todo momento qué se está haciendo, cuánto cuesta y cuándo se entrega.</p>
+        <p data-l="en">You always know what's being done, what it costs and when it ships.</p>
+      </div>
+      <div class="grid steps">
+        <div class="card reveal"><h3 data-l="es">Conversamos</h3><h3 data-l="en">We talk</h3><p data-l="es">Me cuentas tu negocio y lo que necesitas. Sin tecnicismos.</p><p data-l="en">You tell me about your business and needs. No jargon.</p></div>
+        <div class="card reveal"><h3 data-l="es">Propuesta</h3><h3 data-l="en">Proposal</h3><p data-l="es">Te envío alcance, precio y fechas por escrito antes de empezar.</p><p data-l="en">I send scope, price and dates in writing before we start.</p></div>
+        <div class="card reveal"><h3 data-l="es">Desarrollo</h3><h3 data-l="en">Build</h3><p data-l="es">Te muestro avances para que opines durante el proceso.</p><p data-l="en">I share progress so you can give feedback along the way.</p></div>
+        <div class="card reveal"><h3 data-l="es">Entrega y soporte</h3><h3 data-l="en">Launch &amp; support</h3><p data-l="es">Lo publico, te enseño a usarlo y te acompaño después.</p><p data-l="en">I launch it, show you how to use it and stay available afterwards.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2 data-l="es">¿Tienes un proyecto en mente?</h2>
+        <h2 data-l="en">Have a project in mind?</h2>
+        <p data-l="es">Cuéntame tu idea y te respondo con una propuesta. La primera conversación no tiene costo.</p>
+        <p data-l="en">Tell me your idea and I'll reply with a proposal. The first conversation is free.</p>
+        <div class="cta">
+          <a class="btn btn-primary" data-l="es" href="https://wa.me/51924452761?text=Hola%20Josue%2C%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          <a class="btn btn-primary" data-l="en" href="https://wa.me/51924452761?text=Hi%20Josue%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20a%20quote" target="_blank" rel="noopener">Message me on WhatsApp</a>
+          <a class="btn btn-ghost" href="mailto:abrahamsolis1531@gmail.com?subject=Proyecto%20/%20Project">abrahamsolis1531@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a href="https://sinappvalleytechs.com" target="_blank" rel="noopener">Sinapp Valley Techs</a>
+          <a href="https://t.me/sinappvalley" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://instagram.com/sinappvalley" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@SinappValleyTechs" target="_blank" rel="noopener">YouTube</a>
+          <!-- Agrega aquí tu GitHub y LinkedIn, por ejemplo:
+          <a href="https://github.com/TU_USUARIO" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/TU_USUARIO" target="_blank" rel="noopener">LinkedIn</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Josue Abraham Valverde Solis · <span data-l="es">Desarrollo web, IA y automatización</span><span data-l="en">Web development, AI &amp; automation</span></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/51924452761" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4ZM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Idioma: ?lang=en en la URL > preferencia guardada > idioma del navegador
+  const titles = {
+    es: 'Josue Valverde | Desarrollador Full Stack & IA',
+    en: 'Josue Valverde | Full Stack & AI Developer'
+  };
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.title = titles[l];
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  const browser = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  setLang(['es', 'en'].includes(fromUrl) ? fromUrl : (saved || browser));
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
